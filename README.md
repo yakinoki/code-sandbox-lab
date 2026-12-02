@@ -40,6 +40,31 @@ To exit (deactivate) the virtual environment, simply run:
 deactivate
 ```
 
+## Lean 4
+
+This repository also has a Lean 4 project managed by Lake, using Mathlib.
+Install Lean 4 with
+[elan](https://leanprover-community.github.io/get_started.html), then open the
+repository root in VS Code and install the recommended Lean 4 extension.
+
+The project pins Lean 4.36.0 in `lean-toolchain`. From the repository root, run:
+
+```sh
+lake build
+lake env lean TestCodes.lean
+```
+
+The article formalization is in `TestCodes/ConsecutiveProducts.lean`. It
+proves that products of five and six consecutive positive integers are not
+squares (`fallingProduct5_not_square`, `fallingProduct6_not_square`), and
+that products of three and four consecutive positive integers are not cubes
+(`risingProduct3_not_cube`, `risingProduct4_not_cube`). It also proves that
+products of five consecutive positive integers are not cubes for starting
+values `n ≥ 1` (`risingProduct5_not_cube`).
+
+Add Lean modules under `TestCodes/`, import them from `TestCodes.lean`, and
+register additional libraries or executables in `lakefile.lean`.
+
 ## GitHub Actions
 
 A GitHub Action is configured to run the same `pre-commit` checks automatically on every push and pull request.
