@@ -2,3 +2,7 @@
 ./venv
 *.sqlite
 .lake/
+__pycache__/
+*.py[cod]
+*.gif
+*.png
